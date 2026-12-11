@@ -54,7 +54,19 @@
 # Or Site settings > Build & deploy > Post processing > Disable prerendering
 
 
+# Unlisted member checkout page - prevent search indexing
+[[headers]]
+  for = "/join*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # SEO: Redirect .html URLs to clean URLs (301 permanent)
+[[redirects]]
+  from = "/join.html"
+  to = "/join"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/about.html"
   to = "/about"

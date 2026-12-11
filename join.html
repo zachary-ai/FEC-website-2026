@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Join FEC | The Fractional Exec Community</title>
+  <meta name="description" content="Complete your approved membership for The Fractional Exec Community.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="css/fractionalexec.webflow.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.png" rel="apple-touch-icon">
+  <style>
+    :root {
+      --join-black: #111111;
+      --join-ink: #1e2028;
+      --join-muted: #5b606e;
+      --join-bg: #f7f7f7;
+      --join-white: #ffffff;
+      --join-blue: #455afb;
+      --join-blue-hover: #3141bc;
+      --join-blue-soft: #eef0ff;
+      --join-border: #e5e7ef;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--join-bg);
+      color: var(--join-ink);
+      font-family: "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .join-nav {
+      background: var(--join-black);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 24px;
+    }
+
+    .join-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .join-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--join-white);
+      text-decoration: none;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .join-brand img {
+      width: 24px;
+      height: 28px;
+      display: block;
+    }
+
+    .join-nav-help {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .join-nav-help:hover {
+      color: var(--join-white);
+    }
+
+    .join-hero {
+      background: var(--join-black);
+      color: var(--join-white);
+      padding: 56px 24px 96px;
+      text-align: center;
+    }
+
+    .join-hero-inner {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .join-badge {
+      display: inline-block;
+      background: rgba(69, 90, 251, 0.18);
+      border: 1px solid rgba(111, 128, 255, 0.45);
+      color: #b7c0ff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .join-hero h1 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      color: var(--join-white);
+    }
+
+    .join-hero p {
+      font-size: clamp(16px, 2.2vw, 19px);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0 auto;
+      max-width: 620px;
+    }
+
+    .join-main {
+      max-width: 1120px;
+      margin: -56px auto 0;
+      padding: 0 24px 72px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--join-white);
+      border: 1px solid var(--join-border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 32px rgba(17, 17, 17, 0.06);
+    }
+
+    .plan-card.is-featured {
+      background: var(--join-black);
+      color: var(--join-white);
+      border-color: #2b325c;
+      box-shadow: 0 18px 44px rgba(17, 17, 17, 0.18);
+      position: relative;
+    }
+
+    .plan-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: var(--join-blue-soft);
+      color: var(--join-blue);
+    }
+
+    .plan-card.is-featured .plan-tag {
+      background: var(--join-blue);
+      color: var(--join-white);
+    }
+
+    .plan-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      color: inherit;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0 6px;
+    }
+
+    .plan-price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .plan-cadence {
+      font-size: 14px;
+      color: var(--join-muted);
+      font-weight: 500;
+    }
+
+    .plan-card.is-featured .plan-cadence {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .plan-gst {
+      font-size: 13px;
+      color: var(--join-muted);
+      margin: 0 0 22px;
+      line-height: 1.45;
+    }
+
+    .plan-card.is-featured .plan-gst {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--join-border);
+      margin-bottom: 22px;
+    }
+
+    .plan-card.is-featured .plan-divider {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--join-ink);
+    }
+
+    .plan-card.is-featured .plan-list li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .plan-check {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      color: var(--join-blue);
+    }
+
+    .plan-card.is-featured .plan-check {
+      color: #8b99ff;
+    }
+
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      background: var(--join-black);
+      color: var(--join-white);
+      border: 1px solid var(--join-black);
+    }
+
+    .plan-cta:hover {
+      background: #272a36;
+      color: var(--join-white);
+      transform: translateY(-1px);
+    }
+
+    .plan-card.is-featured .plan-cta {
+      background: var(--join-blue);
+      border-color: var(--join-blue);
+      color: var(--join-white);
+    }
+
+    .plan-card.is-featured .plan-cta:hover {
+      background: var(--join-blue-hover);
+      border-color: var(--join-blue-hover);
+    }
+
+    .tax-banner {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--join-muted);
+      line-height: 1.5;
+    }
+
+    .next-steps {
+      margin-top: 48px;
+      background: var(--join-white);
+      border: 1px solid var(--join-border);
+      border-radius: 18px;
+      padding: 36px 32px;
+    }
+
+    .next-steps h2 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 24px;
+      letter-spacing: -0.02em;
+      color: var(--join-black);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--join-blue-soft);
+      color: var(--join-blue);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .step-item h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--join-black);
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--join-muted);
+    }
+
+    .proof-box {
+      margin-top: 28px;
+      background: var(--join-white);
+      border: 1px solid var(--join-border);
+      border-left: 4px solid var(--join-blue);
+      border-radius: 14px;
+      padding: 26px 28px;
+    }
+
+    .proof-quote {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--join-ink);
+      margin: 0 0 10px;
+    }
+
+    .proof-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--join-muted);
+      margin: 0;
+    }
+
+    .join-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--join-muted);
+    }
+
+    .join-footer a {
+      color: var(--join-ink);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .plans-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-card.is-featured {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .join-hero {
+        padding: 40px 18px 80px;
+      }
+
+      .join-main {
+        padding: 0 16px 48px;
+      }
+
+      .plan-card,
+      .next-steps,
+      .proof-box {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="join-nav">
+    <div class="join-nav-inner">
+      <a href="index.html" class="join-brand">
+        <img src="images/Icon.svg" alt="Fractional Exec Community logo">
+        <span>Fractional Exec</span>
+      </a>
+      <a href="mailto:zac@thefractionalexec.com.au?subject=FEC%20Membership%20Question" class="join-nav-help">Questions? Email Zac</a>
+    </div>
+  </header>
+
+  <section class="join-hero">
+    <div class="join-hero-inner">
+      <span class="join-badge">Approved Member Invite</span>
+      <h1>You're in. Pick your plan to join FEC.</h1>
+      <p>Join 100+ vetted fractional executives across Australia and beyond. Practical playbooks, curated fractional roles, local city meetups, and real operator intros. No coaches, no course-sellers.</p>
+    </div>
+  </section>
+
+  <main class="join-main">
+    <div class="plans-grid">
+      <article class="plan-card">
+        <span class="plan-tag">Flexible</span>
+        <h2 class="plan-name">6-Month Membership</h2>
+        <div class="plan-price-row">
+          <span class="plan-price">$240</span>
+          <span class="plan-cadence">AUD / 6 months</span>
+        </div>
+        <p class="plan-gst">$40/month equivalent. + 10% GST in Australia ($264 total). 0% GST outside Australia.</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-list">
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Full access to the private FEC community on Mighty Networks</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Curated fractional executive roles and member referrals</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>10,000-word Playbook, contracts, and pricing templates</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Local meetups in Sydney, Melbourne, and Brisbane + workshops</span>
+          </li>
+        </ul>
+        <a href="https://buy.stripe.com/00wcN5cGx2vEag9aJbcAo03" class="plan-cta" rel="noopener">Choose 6-Month ($240)</a>
+      </article>
+
+      <article class="plan-card is-featured">
+        <span class="plan-tag">Best Value</span>
+        <h2 class="plan-name">Lifetime Membership</h2>
+        <div class="plan-price-row">
+          <span class="plan-price">$699</span>
+          <span class="plan-cadence">AUD one-time</span>
+        </div>
+        <p class="plan-gst">Pay once, never renew. + 10% GST in Australia ($768.90 total). 0% GST outside Australia.</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-list">
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Everything in FEC, forever, with no recurring renewal</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Full access to all current and upcoming community tools and FracBot</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Priority access to events, workshops, and member opportunities</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Pays for itself in under two years of membership</span>
+          </li>
+        </ul>
+        <a href="https://buy.stripe.com/bJe28r21T5HQ5ZT4kNcAo05" class="plan-cta" rel="noopener">Choose Lifetime ($699)</a>
+      </article>
+
+      <article class="plan-card">
+        <span class="plan-tag">Save 16%</span>
+        <h2 class="plan-name">Annual Membership</h2>
+        <div class="plan-price-row">
+          <span class="plan-price">$399</span>
+          <span class="plan-cadence">AUD / year</span>
+        </div>
+        <p class="plan-gst">$33/month equivalent. + 10% GST in Australia ($438.90 total). 0% GST outside Australia.</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-list">
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Full access to the private FEC community on Mighty Networks</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Save 16% compared to the 6-month plan</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Curated fractional roles, Playbook, templates, and workshops</span>
+          </li>
+          <li>
+            <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Simple annual auto-renewal, cancel any time</span>
+          </li>
+        </ul>
+        <a href="https://buy.stripe.com/14A14n5e5dai73Xg3vcAo04" class="plan-cta" rel="noopener">Choose Annual ($399)</a>
+      </article>
+    </div>
+
+    <p class="tax-banner">Secure checkout via Stripe. Australian tax invoices include ABN 34 669 231 298 and 10% GST (automatically set to 0% for billing addresses outside Australia).</p>
+
+    <section class="next-steps" aria-labelledby="what-happens-next">
+      <h2 id="what-happens-next">What happens after you pay</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <h3>Instant Stripe receipt &amp; tax invoice</h3>
+          <p>Your receipt and GST tax invoice land straight in your inbox for your business expenses.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <h3>Personal community invite within 24 hours</h3>
+          <p>Zac manually sends your Mighty Networks invite link to the email you signed up with (no automated hoops).</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <h3>Jump straight into the network</h3>
+          <p>Post a quick intro, grab the Playbook and templates, browse live fractional roles, and join your local city meetup.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="proof-box">
+      <p class="proof-quote">"I value FEC as much as my LinkedIn subscription. You've built the most vibrant fractional community in APAC. You've also enabled a shitload of GDP to be created through arming fractionals with the tools they need to monetise their skills."</p>
+      <p class="proof-author">Tim Jones, Fractional COO &amp; FEC Member</p>
+    </aside>
+  </main>
+
+  <footer class="join-footer">
+    <span>© 2026 Fractional Enterprises Pty Ltd (ABN 34 669 231 298).</span>
+    <span>Questions or financial hardship Fellowship enquiry? Email <a href="mailto:zac@thefractionalexec.com.au">zac@thefractionalexec.com.au</a>.</span>
+  </footer>
+</body>
+</html>
